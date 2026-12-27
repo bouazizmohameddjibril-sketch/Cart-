@@ -38,15 +38,15 @@ h1{font-size:clamp(24px,5vw,34px);margin:13px 0 5px;color:var(--red)}.tag{font-w
 </div></section>
 <section class="section"><h2 id="hoursTitle">أوقات العمل</h2><div class="hours"><strong id="everyday">كل أيام الأسبوع</strong><strong>11:00 – 23:00</strong></div></section>
 <section class="section"><h2 id="menuTitle">قائمة الطعام</h2><div id="menu"></div></section>
-<section class="section"><h2 id="shareTitle">شارك البطاقة</h2><div class="actions"><button class="primary" onclick="shareCard()" id="shareBtn">مشاركة البطاقة</button><button onclick="copyLink()" id="copyBtn">نسخ رابط البطاقة</button></div><p class="meta" id="shareNote">بعد نشر هذه الصفحة على الإنترنت، يمكنك مشاركة رابطها وإنشاء QR Code نهائي له.</p></section>
+<section class="section"><h2 id="shareTitle">شارك البطاقة</h2><div class="actions"><button class="primary" onclick="shareCard()" id="shareBtn">مشاركة البطاقة</button><button onclick="copyLink()" id="copyBtn">نسخ رابط البطاقة</button></div><div style="text-align:center;margin-top:18px"><h3 id="qrTitle" style="color:#8f1d1d">امسح الرمز لفتح البطاقة</h3><img id="qrImage" alt="QR Code لبطاقة دار الحطب" width="190" height="190" style="background:white;padding:10px;border-radius:12px;border:1px solid #ddc69f;max-width:100%"><p id="qrCaption" style="font-size:12px;color:#77543a">هذا الرمز مرتبط برابط الصفحة الحالية.</p></div></section>
 <footer class="footer">DAR EL HATAB – Sidi Moussa, Algeria</footer>
 </div></main>
 <script>
 const translations={
-ar:{tag:"بيتزا على نار الحطب… مذاق يصنع الفرق!",contact:"تواصل معنا",map:"موقعنا على الخريطة",save:"احفظ جهة الاتصال",services:"خدماتنا",dine:"تناول الطعام في المطعم",take:"طلب خارجي",delivery:"توصيل إلى المنزل – 100 دج",hours:"أوقات العمل",every:"كل أيام الأسبوع",menu:"قائمة الطعام",share:"شارك البطاقة",shareBtn:"مشاركة البطاقة",copy:"نسخ رابط البطاقة",note:"بعد نشر هذه الصفحة على الإنترنت، يمكنك مشاركة رابطها وإنشاء QR Code نهائي له.",oven:"فرن الحطب • بيتزا طازجة"},
-fr:{tag:"Pizza au feu de bois… un goût qui fait la différence !",contact:"Contactez-nous",map:"Nous trouver",save:"Enregistrer le contact",services:"Nos services",dine:"Sur place",take:"À emporter",delivery:"Livraison à domicile – 100 DA",hours:"Horaires",every:"Tous les jours",menu:"Notre menu",share:"Partager la carte",shareBtn:"Partager",copy:"Copier le lien",note:"Après la mise en ligne, le lien pourra être partagé et son QR code définitif généré.",oven:"Four à bois • Pizza fraîche"},
-en:{tag:"Wood-fired pizza… a taste that makes the difference!",contact:"Contact us",map:"Find us on the map",save:"Save contact",services:"Our services",dine:"Dine in",take:"Takeaway",delivery:"Home delivery – 100 DZD",hours:"Opening hours",every:"Every day",menu:"Our menu",share:"Share this card",shareBtn:"Share card",copy:"Copy card link",note:"Once this page is published online, its link can be shared and a final QR code generated.",oven:"Wood-fired oven • Fresh pizza"},
-tr:{tag:"Odun ateşinde pizza… fark yaratan lezzet!",contact:"Bize ulaşın",map:"Haritada konumumuz",save:"Kişiyi kaydet",services:"Hizmetlerimiz",dine:"Restoranda yemek",take:"Gel-al",delivery:"Eve teslimat – 100 DZD",hours:"Çalışma saatleri",every:"Her gün",menu:"Menümüz",share:"Kartı paylaş",shareBtn:"Kartı paylaş",copy:"Bağlantıyı kopyala",note:"Sayfa yayımlandıktan sonra bağlantı paylaşılabilir ve kalıcı QR kodu oluşturulabilir.",oven:"Odun fırını • Taze pizza"}
+ar:{tag:"بيتزا على نار الحطب… مذاق يصنع الفرق!",contact:"تواصل معنا",map:"موقعنا على الخريطة",save:"احفظ جهة الاتصال",services:"خدماتنا",dine:"تناول الطعام في المطعم",take:"طلب خارجي",delivery:"توصيل إلى المنزل – 100 دج",hours:"أوقات العمل",every:"كل أيام الأسبوع",menu:"قائمة الطعام",share:"شارك البطاقة",shareBtn:"مشاركة البطاقة",copy:"نسخ رابط البطاقة",qrTitle:"امسح الرمز لفتح البطاقة",qrCaption:"هذا الرمز مرتبط برابط الصفحة الحالية.",oven:"فرن الحطب • بيتزا طازجة"},
+fr:{tag:"Pizza au feu de bois… un goût qui fait la différence !",contact:"Contactez-nous",map:"Nous trouver",save:"Enregistrer le contact",services:"Nos services",dine:"Sur place",take:"À emporter",delivery:"Livraison à domicile – 100 DA",hours:"Horaires",every:"Tous les jours",menu:"Notre menu",share:"Partager la carte",shareBtn:"Partager",copy:"Copier le lien",qrTitle:"Scannez pour ouvrir la carte",qrCaption:"Ce code QR correspond à l’adresse actuelle de la page.",oven:"Four à bois • Pizza fraîche"},
+en:{tag:"Wood-fired pizza… a taste that makes the difference!",contact:"Contact us",map:"Find us on the map",save:"Save contact",services:"Our services",dine:"Dine in",take:"Takeaway",delivery:"Home delivery – 100 DZD",hours:"Opening hours",every:"Every day",menu:"Our menu",share:"Share this card",shareBtn:"Share card",copy:"Copy card link",qrTitle:"Scan to open the card",qrCaption:"This QR code uses the current page address.",oven:"Wood-fired oven • Fresh pizza"},
+tr:{tag:"Odun ateşinde pizza… fark yaratan lezzet!",contact:"Bize ulaşın",map:"Haritada konumumuz",save:"Kişiyi kaydet",services:"Hizmetlerimiz",dine:"Restoranda yemek",take:"Gel-al",delivery:"Eve teslimat – 100 DZD",hours:"Çalışma saatleri",every:"Her gün",menu:"Menümüz",share:"Kartı paylaş",shareBtn:"Kartı paylaş",copy:"Bağlantıyı kopyala",qrTitle:"Kartı açmak için tarayın",qrCaption:"Bu QR kodu mevcut sayfa adresini kullanır.",oven:"Odun fırını • Taze pizza"}
 };
 const menuData=[
 ["Nos semi pizza","Margherita","Napolitaine","Poulet","Viande","Peperoni","Thon","Orientale","Regina","Fermmiere","Azzura","Pizza Dar El Hatab (Spéciale)","Végétarienne"],
@@ -60,9 +60,21 @@ const menuData=[
 ["Burgers","Burger classique","Chicken Burger","Egg Burger","Classique Double"]
 ];
 function renderMenu(){document.getElementById('menu').innerHTML=menuData.map(g=>`<div class="menu-group"><h3>${g[0]}</h3><div class="items">${g.slice(1).map(x=>`<span class="item">${x}</span>`).join('')}</div></div>`).join('')}
-function setLang(l){let t=translations[l];document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.getElementById('tagline').textContent=t.tag;for(const [id,key] of [['contactTitle','contact'],['mapBtn','map'],['saveBtn','save'],['servicesTitle','services'],['dine','dine'],['take','take'],['delivery','delivery'],['hoursTitle','hours'],['everyday','every'],['menuTitle','menu'],['shareTitle','share'],['shareBtn','shareBtn'],['copyBtn','copy'],['shareNote','note'],['visual','oven']])document.getElementById(id).textContent=t[key]}
+function setLang(l){let t=translations[l];document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.getElementById('tagline').textContent=t.tag;for(const [id,key] of [['contactTitle','contact'],['mapBtn','map'],['saveBtn','save'],['servicesTitle','services'],['dine','dine'],['take','take'],['delivery','delivery'],['hoursTitle','hours'],['everyday','every'],['menuTitle','menu'],['shareTitle','share'],['shareBtn','shareBtn'],['copyBtn','copy'],['qrTitle','qrTitle'],['qrCaption','qrCaption'],['visual','oven']])document.getElementById(id).textContent=t[key]}
 function saveContact(){let v="BEGIN:VCARD\r\nVERSION:3.0\r\nFN:DAR EL HATAB – دار الحطب\r\nTEL;TYPE=WORK,VOICE:0559749390\r\nTEL;TYPE=WORK,VOICE:0792630603\r\nADR;TYPE=WORK:;;J35P+FGV;Sidi Moussa;;;Algeria\r\nURL:https://www.instagram.com/dar_el_hatab_/\r\nURL:https://www.facebook.com/profile.php?id=61597833579396\r\nEND:VCARD";let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='dar-el-hatab.vcf';a.click();URL.revokeObjectURL(a.href)}
 async function copyLink(){try{await navigator.clipboard.writeText(location.href);alert('تم نسخ الرابط')}catch(e){alert(location.href)}}
 async function shareCard(){if(navigator.share){try{await navigator.share({title:'DAR EL HATAB – دار الحطب',text:'بيتزا على نار الحطب… مذاق يصنع الفرق!',url:location.href})}catch(e){}}else{copyLink()}}
 renderMenu();
+function updateQR(){
+  const img=document.getElementById('qrImage');
+  const current=location.href;
+  if(location.protocol==='file:'){
+    img.removeAttribute('src');
+    img.alt='انشر الصفحة على الإنترنت أولاً ليتولد QR مرتبط برابطها.';
+    document.getElementById('qrCaption').textContent='سيظهر رمز QR تلقائياً بعد فتح البطاقة من رابطها المنشور.';
+    return;
+  }
+  img.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(current);
+}
+updateQR();
 </script></body></html>
